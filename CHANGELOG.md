@@ -1,3 +1,13 @@
+## [1.4.7] - 2026-12-13
+
+### Fixed
+- The About license is full paragraphs, so the lines wrap with the box instead of breaking mid-sentence.
+
+## [1.4.6] - 2026-12-13
+
+### Changed
+- About shows the program name, the version, the MIT license in a box, and a Close button.
+
 ## [1.4.5] - 2026-12-13
 
 ### Fixed
@@ -236,6 +246,8 @@
 - Language, display options, browser options, and an About dialog.
 - Program page written to Data\Mazpro.html.
 
+[1.4.7]: https://github.com/compare/v1.4.6...v1.4.7
+[1.4.6]: https://github.com/compare/v1.4.5...v1.4.6
 [1.4.5]: https://github.com/compare/v1.4.4...v1.4.5
 [1.4.4]: https://github.com/compare/v1.4.3...v1.4.4
 [1.2.5]: https://github.com/compare/v1.2.4...v1.2.5

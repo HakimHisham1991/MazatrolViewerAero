@@ -1,5 +1,5 @@
 How to build and run MazatrolViewerAero
-Version 1.4.5
+Version 1.4.7
 
 Requirements: .NET 10 SDK and Windows.
 

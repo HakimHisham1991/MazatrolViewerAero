@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -183,37 +184,63 @@ public static class AeroDialogs
 
     public static void About(Window owner)
     {
+        var version = Assembly.GetExecutingAssembly().GetName().Version;
+        var versionText = version == null ? "" : $"{version.Major}.{version.Minor}.{version.Build}";
         var window = new Window
         {
             Title = "About MazatrolViewerAero",
-            Width = 640,
-            Height = 520,
+            Width = 560,
+            Height = 480,
             Owner = owner,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            ResizeMode = ResizeMode.NoResize
+            ResizeMode = ResizeMode.NoResize,
+            ShowInTaskbar = false
         };
-        var ok = new Button { Content = "OK", Width = 88, IsDefault = true, IsCancel = true, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(12) };
-        ok.Click += (_, _) => window.DialogResult = true;
-        var body = new DockPanel { Margin = new Thickness(16, 16, 16, 0) };
-        var title = new TextBlock { Text = "MazatrolViewerAero", FontSize = 18, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 12) };
-        DockPanel.SetDock(title, Dock.Top);
-        body.Children.Add(title);
-        body.Children.Add(new TextBox
+        var close = new Button
         {
-            Text = MitLicense,
+            Content = "Close",
+            Width = 88,
+            Height = 26,
+            IsDefault = true,
+            IsCancel = true,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            Margin = new Thickness(16, 12, 16, 16)
+        };
+        close.Click += (_, _) => window.DialogResult = true;
+        var name = new TextBlock
+        {
+            Text = "MazatrolViewerAero",
+            FontSize = 22,
+            FontWeight = FontWeights.Bold,
+            Margin = new Thickness(16, 16, 16, 0)
+        };
+        var versionLine = new TextBlock
+        {
+            Text = "Version " + versionText,
+            FontSize = 14,
+            Margin = new Thickness(16, 8, 16, 12)
+        };
+        var license = new TextBox
+        {
+            Text = MitLicense.Trim(),
             IsReadOnly = true,
-            BorderThickness = new Thickness(0),
-            Background = System.Windows.Media.Brushes.Transparent,
+            AcceptsReturn = true,
             TextWrapping = TextWrapping.Wrap,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
             FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
             FontSize = 13,
-            IsTabStop = true
-        });
+            Padding = new Thickness(8, 6, 8, 6),
+            Margin = new Thickness(16, 0, 16, 0)
+        };
+        DockPanel.SetDock(close, Dock.Bottom);
+        DockPanel.SetDock(name, Dock.Top);
+        DockPanel.SetDock(versionLine, Dock.Top);
         var root = new DockPanel();
-        DockPanel.SetDock(ok, Dock.Bottom);
-        root.Children.Add(ok);
-        root.Children.Add(body);
+        root.Children.Add(close);
+        root.Children.Add(name);
+        root.Children.Add(versionLine);
+        root.Children.Add(license);
         window.Content = root;
         window.ShowDialog();
     }
@@ -224,23 +251,11 @@ public static class AeroDialogs
 
         Copyright (c) 2026 Abdul Hakim Mohd Hisham
 
-        Permission is hereby granted, free of charge, to any person obtaining a copy
-        of this software and associated documentation files (the "Software"), to deal
-        in the Software without restriction, including without limitation the rights
-        to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-        copies of the Software, and to permit persons to whom the Software is
-        furnished to do so, subject to the following conditions:
+        Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-        The above copyright notice and this permission notice shall be included in all
-        copies or substantial portions of the Software.
+        The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-        AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-        LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-        SOFTWARE.
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         """;
 
     private static void EditDetail(Window owner, FamilySetup setup)

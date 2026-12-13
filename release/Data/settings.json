@@ -7,22 +7,22 @@
   "MatrixMachineId": 3,
   "Head": 1,
   "SyntaxLanguage": "",
-  "LastFolder": "C:\\Users\\Public\\Documents\\MazatrolViewerAero\\MazatrolViewerAero\\SAMPLE_NC_PROGRAM\\MAZ",
+  "LastFolder": "C:\\Users\\Public\\Documents\\MazatrolViewerAero\\MazatrolViewerAero\\SAMPLE_NC_PROGRAM\\PBD",
   "Recent": [
+    "C:\\Users\\Public\\Documents\\MazatrolViewerAero\\MazatrolViewerAero\\SAMPLE_NC_PROGRAM\\PBD\\18205301.html",
+    "C:\\Users\\Public\\Documents\\MazatrolViewerAero\\MazatrolViewerAero\\SAMPLE_NC_PROGRAM\\PBD\\18205300_try.html",
+    "C:\\Users\\Public\\Documents\\MazatrolViewerAero\\MazatrolViewerAero\\SAMPLE_NC_PROGRAM\\PBD\\18205300.txt",
+    "C:\\Users\\Public\\Documents\\MazatrolViewerAero\\MazatrolViewerAero\\SAMPLE_NC_PROGRAM\\PBD\\18205300.PBD",
+    "C:\\Users\\Public\\Documents\\MazatrolViewerAero\\MazatrolViewerAero\\SAMPLE_NC_PROGRAM\\PBD\\18205300.html",
     "C:\\Users\\Public\\Documents\\MazatrolViewerAero\\MazatrolViewerAero\\SAMPLE_NC_PROGRAM\\MAZ\\18203300.MAZ",
     "C:\\Users\\Public\\Documents\\Mazatrol_Viewer_Kim\\SAMPLE_NC_PROGRAM\\MAZ\\18203300.MAZ",
-    "C:\\Users\\Public\\Documents\\Mazatrol_Viewer_Kim\\SAMPLE_NC_PROGRAM\\T6M\\7005200.t6m",
-    "C:\\Users\\Public\\Documents\\Mazatrol_Viewer_Kim\\SAMPLE_NC_PROGRAM\\T6M\\7005400.t6m",
-    "C:\\Users\\Public\\Documents\\Mazatrol_Viewer_Kim\\SAMPLE_NC_PROGRAM\\T6M\\7005300.t6m",
-    "C:\\Users\\Public\\Documents\\Mazatrol_Viewer_Kim\\SAMPLE_NC_PROGRAM\\PBM\\HAKIMSQ.PBM",
-    "C:\\Users\\Public\\Documents\\Mazatrol_Viewer_Kim\\SAMPLE_NC_PROGRAM\\PBG\\VILLA2.PBG",
-    "C:\\Users\\Public\\Documents\\Mazatrol_Viewer_Kim\\SAMPLE_NC_PROGRAM\\PBG\\VILLA.PBG"
+    "C:\\Users\\Public\\Documents\\Mazatrol_Viewer_Kim\\SAMPLE_NC_PROGRAM\\T6M\\7005200.t6m"
   ],
   "Left": -7,
   "Top": 0,
   "Width": 974,
   "Height": 1039,
-  "Maximized": false,
+  "Maximized": true,
   "Families": {
     "M640M": {
       "Machines": [

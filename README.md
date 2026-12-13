@@ -1,6 +1,6 @@
 # MazatrolViewerAero
 
-**Current version:** 1.4.5
+**Current version:** 1.4.7
 
 MazatrolViewerAero is a Windows desktop program that opens a Mazatrol file and lists it the way Mazatrol Viewer does. The list is a bordered grid: unit name, tool rows, and figure rows, with the values that were entered on the control.
 
