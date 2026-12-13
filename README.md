@@ -1,6 +1,6 @@
 # MazatrolViewerAero
 
-**Current version:** 1.4.3
+**Current version:** 1.4.5
 
 MazatrolViewerAero is a Windows desktop program that opens a Mazatrol file and lists it the way Mazatrol Viewer does. The list is a bordered grid: unit name, tool rows, and figure rows, with the values that were entered on the control.
 
@@ -33,14 +33,15 @@ The portable exe is built for 64-bit Windows only.
 
 ```bat
 cd C:\Users\Public\Documents\MazatrolViewerAero\MazatrolViewerAero
-dotnet build -c Release
+dotnet build MazatrolViewerAero.slnx -c Release
+dotnet run --project src\MazatrolViewerAero.Tests
 ```
 
 The program is:
 
-`bin\Release\net10.0-windows\MazatrolViewerAero.exe`
+`src\MazatrolViewerAero.App\bin\Release\net10.0-windows\MazatrolViewerAero.exe`
 
-From the project folder, `dotnet run -c Release` builds and starts it. There is no password.
+From the project folder, `dotnet run --project src\MazatrolViewerAero.App -c Release` builds and starts it. There is no password.
 
 ## Portable copy
 
@@ -48,12 +49,12 @@ One exe, with the .NET runtime inside it:
 
 ```bat
 cd C:\Users\Public\Documents\MazatrolViewerAero\MazatrolViewerAero
-dotnet publish -c Release -p:PublishProfile=win-x64-singlefile
+dotnet publish src\MazatrolViewerAero.App\MazatrolViewerAero.App.csproj -p:PublishProfile=Portable
 ```
 
 That writes:
 
-`publish\MazatrolViewerAero-win-x64\MazatrolViewerAero.exe`
+`release\MazatrolViewerAero.exe`
 
 Copy that exe to the folder you want and run it. The first start unpacks the native display libraries into the Windows temp folder. That unpack is the runtime starting, not an install. The program still does not phone home.
 
@@ -82,7 +83,7 @@ A binary program is checked against the type stored at byte `0x20`, except a `.m
 
 ## Extension, record layout, and structure file
 
-The files in `Decoding\Structures` are one table per record layout, not one table per extension. Several extensions share a layout, so they share one XML file. The table is embedded in the exe at build time.
+The structure tables in `src\MazatrolViewerAero.Core` are one table per record layout, not one table per extension. Several extensions share a layout, so they share one XML file. The table is embedded in the program at build time.
 
 | Extension | Record layout | Structure file |
 |---|---|---|
@@ -96,9 +97,9 @@ How each row is used:
 
 - **`.m6m`** is drawn from `m6m_structure.xml` by the M6M reader.
 - **`.pbf` and `.pbe`** are the same Matrix turning records. Both read `pbf_structure.xml`. There is no separate PBE table.
-- **`.pbd`, `.pbm`, and `.maz`** are the same 100-byte Matrix machining records (type byte, unit number, a mask of entered fields, measures as int32 / 10000). A `.maz` file is that list with no file header, so the first record is at byte 0. A `.pbd` file is drawn from `pbd_structure.xml`. A `.pbm` or `.maz` file is drawn by the machining reader in `Decoding\LayoutProgram.Machining.cs`. That reader still loads `pbd_structure.xml`, and uses it only for a record type the reader does not already know.
+- **`.pbd`, `.pbm`, and `.maz`** are the same 100-byte Matrix machining records (type byte, unit number, a mask of entered fields, measures as int32 / 10000). A `.maz` file is that list with no file header, so the first record is at byte 0. A `.pbd` file is drawn from `pbd_structure.xml`. A `.pbm` or `.maz` file is drawn by the machining reader in `src\MazatrolViewerAero.Core\LayoutProgram.Machining.cs`. That reader still loads `pbd_structure.xml`, and uses it only for a record type the reader does not already know.
 - **`.pbg`** has its own table, `pbg_structure.xml`.
-- **`.t6m` and `.t6i`** do not use these XML files. The turning reader in `Decoding\LayoutProgram.Turning.cs` reads the 50-byte records directly. A T6M file has two 250-byte headers, then the records from byte 500. Measures are int32 / 1000.
+- **`.t6m` and `.t6i`** do not use these XML files. The turning reader in `src\MazatrolViewerAero.Core\LayoutProgram.Turning.cs` reads the 50-byte records directly. A T6M file has two 250-byte headers, then the records from byte 500. Measures are int32 / 1000.
 
 These extensions open, and they do not have a structure file:
 
@@ -115,27 +116,20 @@ Nothing is written to the registry, and nothing is sent on the network.
 |---|---|
 | `Data\settings.json` | Window size, recent files, and machine setups. The folder is next to `MazatrolViewerAero.exe`. |
 | `Data\Mazpro.html` | The page last shown. |
-| `Data\Chk` | A small check file in the data folder. |
 
-On the first run of a new copy, an older settings file under `%LocalAppData%\MazatrolViewerAero\settings.json` is read once. After that, the program saves beside the exe and does not write the profile copy again.
-
-`settings.json` stores the data folder as a full path. A copied exe that brings an old `Data\settings.json` with it keeps writing `Mazpro.html` to that old path. Delete that settings file, or set the data folder in **Setup → Other Options** to the `Data` folder next to the new exe.
+Settings are read and written only in the `Data` folder next to the exe. A saved data folder that points at an old `bin`, `obj`, or `publish` folder is replaced with that `Data` folder. A folder you set in **Setup → Other Options** is kept.
 
 ## Project layout
 
 | Path | Role |
 |---|---|
-| `MazatrolViewerAero.csproj` | .NET 10 WPF project. The version is the `<Version>` value. |
-| `MainWindow.xaml`, `MainWindow.xaml.cs` | Window, menus, open, export, copy, drag and drop. |
-| `App.xaml.cs` | Startup. `--render input output.html` writes one preview and exits. `--render-dir inputDir outputDir` does the same for a folder. |
-| `Decoding\MazDocument.cs` | Identifies the file and builds the page. |
-| `Decoding\LayoutProgram.cs` | Grid drawing, and the M6M, PBD, PBE, PBF, and PBG readers. |
-| `Decoding\LayoutProgram.Machining.cs` | PBM and MAZ reader. |
-| `Decoding\LayoutProgram.Turning.cs` | T6M and T6I reader. |
-| `Decoding\Structures\` | The four XML layout tables. |
-| `Settings\ViewerSettings.cs` | Settings load and save. |
-| `Ui\` | Dialogs and menu captions. |
-| `Properties\PublishProfiles\win-x64-singlefile.pubxml` | The portable publish. |
+| `MazatrolViewerAero.slnx` | Solution. Core, App, and Tests are under `src`. |
+| `src\MazatrolViewerAero.Core` | File identification, grid drawing, language coloring, and settings. No window code. |
+| `src\MazatrolViewerAero.App` | Window, menus, dialogs, and drag and drop. |
+| `src\MazatrolViewerAero.Tests` | Console checks for Core. Exit code 0 means they passed. |
+| `src\ICON\MazatrolViewerAero.ico` | The window and exe icon. |
+| `src\MazatrolViewerAero.App\App.xaml.cs` | Startup. `--render input output.html` writes one preview and exits. `--render-dir inputDir outputDir` does the same for a folder. |
+| `src\MazatrolViewerAero.App\Properties\PublishProfiles\Portable.pubxml` | The portable publish. |
 | `CHANGELOG.md` | What changed in each version. |
 | `how to run.txt` | Short build and run notes. |
 

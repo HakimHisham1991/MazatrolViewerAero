@@ -1,8 +1,6 @@
-﻿using System.IO;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
-using MazatrolViewerAero.Decoding;
-using MazatrolViewerAero.Settings;
 
 namespace MazatrolViewerAero;
 

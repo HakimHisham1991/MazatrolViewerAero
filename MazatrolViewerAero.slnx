@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MazatrolViewerAero.Core/MazatrolViewerAero.Core.csproj" />
+    <Project Path="src/MazatrolViewerAero.App/MazatrolViewerAero.App.csproj" />
+    <Project Path="src/MazatrolViewerAero.Tests/MazatrolViewerAero.Tests.csproj" />
+  </Folder>
+</Solution>

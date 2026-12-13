@@ -1,17 +1,7 @@
 using System.Globalization;
 using System.Text;
-using MazatrolViewerAero.Language;
 
-namespace MazatrolViewerAero.Decoding;
-
-public enum OpenFailure
-{
-    None,
-    NotMazatrol,
-    TypeIncorrect,
-    SizeIncorrect,
-    OpenError
-}
+namespace MazatrolViewerAero;
 
 public sealed class MazDocument
 {
@@ -732,17 +722,3 @@ public sealed class MazDocument
 
     private static string Esc(string text) => System.Net.WebUtility.HtmlEncode(text);
 }
-
-public sealed record ProgramUnit(int Sequence, int Code, IReadOnlyList<double> Values, string Text, string Hex);
-
-public sealed record ViewOptions(
-    bool Inch,
-    bool InsertProgramInfo,
-    bool AddBinaryLine,
-    bool ValidDetail,
-    int R392,
-    int R393,
-    int R394,
-    string MachineName,
-    int Head,
-    string? SyntaxLanguage = null);

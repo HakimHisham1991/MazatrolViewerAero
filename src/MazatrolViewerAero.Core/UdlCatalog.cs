@@ -1,4 +1,4 @@
-namespace MazatrolViewerAero.Language;
+namespace MazatrolViewerAero;
 
 public sealed class UdlCatalog
 {
@@ -15,20 +15,7 @@ public sealed class UdlCatalog
         var root = folder;
         if (string.IsNullOrWhiteSpace(root))
         {
-            root = Path.Combine(AppContext.BaseDirectory, "user_defined_language");
-            if (!Directory.Exists(root))
-            {
-                var process = Environment.ProcessPath;
-                if (!string.IsNullOrEmpty(process))
-                {
-                    var beside = Path.Combine(Path.GetDirectoryName(process) ?? "", "user_defined_language");
-                    if (Directory.Exists(beside))
-                    {
-                        root = beside;
-                    }
-                }
-            }
-
+            root = Path.Combine(ViewerSettings.AppDirectory, "user_defined_language");
             if (!Directory.Exists(root))
             {
                 root = Path.Combine(Directory.GetCurrentDirectory(), "user_defined_language");

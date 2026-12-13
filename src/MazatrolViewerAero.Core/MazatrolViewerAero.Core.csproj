@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MazatrolViewerAero</RootNamespace>
+    <AssemblyName>MazatrolViewerAero.Core</AssemblyName>
+    <Product>MazatrolViewerAero</Product>
+    <Authors>Abdul Hakim Mohd Hisham</Authors>
+    <Copyright>Copyright (c) 2026 Abdul Hakim Mohd Hisham</Copyright>
+    <Version>1.4.5</Version>
+    <Description>Mazatrol program viewer</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="m6m_structure.xml" LogicalName="MazatrolViewerAero.m6m_structure.xml" />
+    <EmbeddedResource Include="pbd_structure.xml" LogicalName="MazatrolViewerAero.pbd_structure.xml" />
+    <EmbeddedResource Include="pbf_structure.xml" LogicalName="MazatrolViewerAero.pbf_structure.xml" />
+    <EmbeddedResource Include="pbg_structure.xml" LogicalName="MazatrolViewerAero.pbg_structure.xml" />
+  </ItemGroup>
+
+</Project>

@@ -1,1 +1,7 @@
 SAMPLE_NC_PROGRAM/
+bin/
+obj/
+publish/
+release/
+.vs/
+REFERENCE/

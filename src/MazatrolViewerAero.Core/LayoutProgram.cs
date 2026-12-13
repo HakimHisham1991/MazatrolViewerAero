@@ -3,7 +3,7 @@ using System.Reflection;
 using System.Text;
 using System.Xml.Linq;
 
-namespace MazatrolViewerAero.Decoding;
+namespace MazatrolViewerAero;
 
 /// <summary>
 /// Renders Mazatrol units with the operation name and the column header used by the original program list.
@@ -1834,7 +1834,7 @@ public static partial class LayoutProgram
 
         private static UnitDef[] Load(string fileName)
         {
-            var resource = "MazatrolViewerAero.Decoding.Structures." + fileName;
+            var resource = "MazatrolViewerAero." + fileName;
             using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resource)
                 ?? throw new InvalidOperationException("Missing " + fileName);
             var root = XDocument.Load(stream).Root ?? throw new InvalidOperationException("Invalid " + fileName);

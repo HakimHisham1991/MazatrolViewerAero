@@ -1,4 +1,4 @@
-namespace MazatrolViewerAero.Ui;
+namespace MazatrolViewerAero;
 
 public sealed record FamilyInfo(
     string Key,

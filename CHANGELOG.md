@@ -1,3 +1,17 @@
+## [1.4.5] - 2026-12-13
+
+### Fixed
+- The program no longer reads the old profile settings, and it no longer creates a data folder inside an old `bin`, `obj`, or `publish` directory. Settings stay in `Data` next to the exe.
+
+## [1.4.4] - 2026-12-13
+
+### Changed
+- The program is split into Core, App, and Tests under `src`, with one root namespace. Menus, file formats, highlighting, and the preview are unchanged.
+- The portable build is `release\MazatrolViewerAero.exe`. Language files stay beside that exe.
+
+### Fixed
+- Removed the unused `RegPass` setting and the unused `Data\Chk` path. Nothing in the program read them.
+
 ## [1.4.3] - 2026-11-23
 
 ### Fixed
@@ -222,6 +236,8 @@
 - Language, display options, browser options, and an About dialog.
 - Program page written to Data\Mazpro.html.
 
+[1.4.5]: https://github.com/compare/v1.4.4...v1.4.5
+[1.4.4]: https://github.com/compare/v1.4.3...v1.4.4
 [1.2.5]: https://github.com/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/compare/v1.2.2...v1.2.3

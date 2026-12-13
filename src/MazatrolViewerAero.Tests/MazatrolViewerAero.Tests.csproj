@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MazatrolViewerAero</RootNamespace>
+    <AssemblyName>MazatrolViewerAero.Tests</AssemblyName>
+    <Version>1.4.5</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MazatrolViewerAero.Core\MazatrolViewerAero.Core.csproj" />
+  </ItemGroup>
+
+</Project>

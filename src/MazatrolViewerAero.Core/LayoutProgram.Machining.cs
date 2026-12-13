@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace MazatrolViewerAero.Decoding;
+namespace MazatrolViewerAero;
 
 /// <summary>
 /// Machining-center programs saved as PBM or MAZ. The records use the MATRIX machining layout:

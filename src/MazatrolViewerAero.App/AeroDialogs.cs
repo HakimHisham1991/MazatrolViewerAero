@@ -1,9 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
-using MazatrolViewerAero.Settings;
 
-namespace MazatrolViewerAero.Ui;
+namespace MazatrolViewerAero;
 
 public static class AeroDialogs
 {

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>MazatrolViewerAero</RootNamespace>
+    <AssemblyName>MazatrolViewerAero</AssemblyName>
+    <Product>MazatrolViewerAero</Product>
+    <Authors>Abdul Hakim Mohd Hisham</Authors>
+    <Copyright>Copyright (c) 2026 Abdul Hakim Mohd Hisham</Copyright>
+    <Version>1.4.5</Version>
+    <Description>Mazatrol program viewer</Description>
+    <ApplicationIcon>..\ICON\MazatrolViewerAero.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MazatrolViewerAero.Core\MazatrolViewerAero.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\ICON\MazatrolViewerAero.ico" Link="MazatrolViewerAero.ico" />
+    <Content Include="user_defined_language\*.xml" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <Target Name="RemovePublishSymbols" AfterTargets="Publish">
+    <ItemGroup>
+      <PublishSymbol Include="$(PublishDir)**\*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(PublishSymbol)" />
+  </Target>
+
+</Project>

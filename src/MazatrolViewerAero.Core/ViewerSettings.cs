@@ -1,11 +1,10 @@
 using System.Text.Json;
 
-namespace MazatrolViewerAero.Settings;
+namespace MazatrolViewerAero;
 
 public sealed class ViewerSettings
 {
     public string DataPath { get; set; } = "";
-    public bool RegPass { get; set; }
     public bool InsertProgramInfo { get; set; } = true;
     public bool AddBinaryLine { get; set; }
     public bool ShowToolbar { get; set; } = true;
@@ -47,22 +46,12 @@ public sealed class ViewerSettings
 
     public static string SettingsFile => Path.Combine(AppDirectory, "Data", "settings.json");
 
-    private static string LegacySettingsFile =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MazatrolViewerAero", "settings.json");
-
     public static ViewerSettings Load()
     {
-        var settings = Read(SettingsFile);
-        var imported = false;
-        if (settings == null)
-        {
-            settings = Read(LegacySettingsFile) ?? new ViewerSettings();
-            settings.DataPath = "";
-            imported = true;
-        }
-
+        var settings = Read(SettingsFile) ?? new ViewerSettings();
+        var dataPath = settings.DataPath;
         settings.EnsureDefaults();
-        if (imported)
+        if (!string.Equals(settings.DataPath, dataPath, StringComparison.OrdinalIgnoreCase))
         {
             settings.Save();
         }
@@ -101,8 +90,6 @@ public sealed class ViewerSettings
         }));
     }
 
-    public string CheckFile => Path.Combine(DataPath, "Chk");
-
     public string HtmlFile => Path.Combine(DataPath, "Mazpro.html");
 
     public void Remember(string path)
@@ -130,9 +117,10 @@ public sealed class ViewerSettings
 
     public void EnsureDefaults()
     {
-        if (string.IsNullOrWhiteSpace(DataPath))
+        var besideExe = Path.Combine(AppDirectory, "Data");
+        if (string.IsNullOrWhiteSpace(DataPath) || IsOldBuildOutput(DataPath))
         {
-            DataPath = Path.Combine(AppDirectory, "Data");
+            DataPath = besideExe;
         }
 
         Seed("M640M", "Default (VARIAXIS)", false);
@@ -144,6 +132,29 @@ public sealed class ViewerSettings
         Seed("MatrixTurning", "TURNING_(QTN)", false);
         Seed("MatrixMachining", "MACHINING_(VRX)", false);
         Seed("MatrixIntegrexE", "INTEGREX-e _HS", true);
+    }
+
+    private static bool IsOldBuildOutput(string path)
+    {
+        string full;
+        try
+        {
+            full = Path.GetFullPath(path);
+        }
+        catch (Exception)
+        {
+            return true;
+        }
+
+        var besideExe = Path.GetFullPath(Path.Combine(AppDirectory, "Data"));
+        if (string.Equals(full, besideExe, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return full.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase)
+            || full.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase)
+            || full.Contains($"{Path.DirectorySeparatorChar}publish{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase);
     }
 
     private void Seed(string key, string machine, bool detail)
@@ -162,16 +173,4 @@ public sealed class ViewerSettings
             R394 = detail ? 0x20AD : 0
         };
     }
-}
-
-public sealed class FamilySetup
-{
-    public List<string> Machines { get; set; } = [];
-    public string Current { get; set; } = "";
-    public bool Inch { get; set; }
-    public bool ValidDetail { get; set; }
-    public bool RotarySubmicron { get; set; }
-    public int R392 { get; set; }
-    public int R393 { get; set; }
-    public int R394 { get; set; }
 }

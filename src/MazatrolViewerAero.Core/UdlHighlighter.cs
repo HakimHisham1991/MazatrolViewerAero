@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text;
 
-namespace MazatrolViewerAero.Language;
+namespace MazatrolViewerAero;
 
 public static class UdlHighlighter
 {

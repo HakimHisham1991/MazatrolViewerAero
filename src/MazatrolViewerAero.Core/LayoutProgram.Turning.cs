@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace MazatrolViewerAero.Decoding;
+namespace MazatrolViewerAero;
 
 /// <summary>
 /// M640T/MT turning programs (T6M, T6I). Two 250-byte headers are followed by 50-byte records.
